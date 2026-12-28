@@ -4,28 +4,77 @@ This is the HR recruiter skills file, separate from the journalist skills file f
 
 ## System Prompt Observations
 
-**Test A result (everything in one message):**
+### Test A — Everything in One Message
+
+#### User Prompt
+
+```text
+You are an HR recruiter. Summarize this candidate:
+Name: Alice Martin. 5 years in marketing.
+Skills: SEO, copywriting, project management.
+```
+
+#### Result
+
 ```text
 **Candidate Summary**
 Alice Martin is a marketing professional with five years of experience. Her core skills include SEO, copywriting, and project management.
 ```
 
-**Test B result (with system prompt):**
+#### Observation
+
+The role, task, and candidate information were provided in a single user prompt. The AI had more freedom to choose its response structure and formatting.
+
+### Test B — System Prompt and User Prompt
+
+#### System Prompt
+
+```text
+You are an HR recruiter at a tech company that uses ATS software.
+You write concise, structured candidate summaries.
+Respond in plain text, 3 sentences maximum.
+Never add greetings, opinions, or extra commentary.
+```
+
+#### User Prompt
+
+```text
+Name: Alice Martin. 5 years in marketing.
+Skills: SEO, copywriting, project management.
+Write a summary.
+```
+
+#### Result
+
 ```text
 Alice Martin has five years of experience in marketing. Her skills include SEO, copywriting, and project management.
 ```
+
+#### Observation
+
+The system prompt established the AI's role, behavior, and output constraints, while the user prompt provided only the candidate information and task.
+
+### Comparison
+
+| Criteria | Test A | Test B |
+|---|---|---|
+| Prompt structure | Single prompt | Separate prompts |
+| Role definition | User prompt | System prompt |
+| Output constraints | Flexible | Explicit |
+| Reusability | Lower | Higher |
+| Format consistency | Less predictable | More predictable |
 
 These are example responses, not independent browser-session logs (see ex00 README).
 
 ## Chosen Approach
 
-The system prompt separates standing rules from candidate-specific content, so the same response constraints can be reused for every new candidate. This makes the responses easier to compare and more predictable, although a prompt alone does not guarantee perfect compliance.
+I chose the system prompt approach because it separates persistent instructions from dynamic candidate information. This improves output consistency and allows the same instructions to be reused when processing multiple profiles, although prompt compliance is not guaranteed.
 
 ---
 
 ## Format Tests
 
-The outputs below are example responses generated for the supplied instructions in ChatGPT while preparing this solution. They are not logs of independent browser sessions with a separately configured system-instructions field. To reproduce the experiment exactly, use the prompts in two fresh browser sessions and compare or replace the example outputs with your actual results.
+The outputs below are example responses generated for the supplied instructions in ChatGPT while preparing this solution. They are not logs of independent browser sessions with a separately configured system-instructions field. To reproduce the experiment exactly, use three fresh browser sessions, one per format and compare or replace the example outputs with your actual results.
 
 Use the same candidate profile and request in each of the three tests; only the system prompt changes.
 
@@ -56,6 +105,8 @@ WATCH OUT: The profile does not specify the size of the team she managed.
 ```
 
 
+**Observation:** The fixed labels support predictable field extraction and indicate missing information.
+
 ### Format B — Bullet list
 **System prompt:**
 ```text
@@ -73,6 +124,8 @@ Each bullet is one sentence maximum.
 ```
 
 
+**Observation:** The output is concise and readable, but the individual bullets do not have fixed field names.
+
 ### Format C — One-line verdict
 **System prompt:**
 ```text
@@ -85,6 +138,8 @@ Start with SHORTLIST or PASS followed by a colon and your reason.
 SHORTLIST: Sophie's customer support management experience and CRM skills warrant further review for a support-management role.
 ```
 
+
+**Observation:** The single sentence is compact, but it omits separate details about skills and missing information.
 
 ### Recommendation
 I recommend Format A because its fixed field names let an ATS extract the profile, strengths, and missing information more easily. Unlike bullets or a single verdict, labeled fields also make it easier to compare candidates and identify incomplete records.
